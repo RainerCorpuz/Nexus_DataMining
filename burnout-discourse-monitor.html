@@ -29,13 +29,22 @@
     --color-track: #f0ded0;
     --color-negative: #ae0000;
     --color-positive: #c67c4e;
+    --color-neutral: #d8c9ba;
     --color-scrim: rgba(28, 16, 8, 0.45);
+
+    /* Topic palette (Theme Dominance chart) */
+    --topic-color-0: #ae0000;
+    --topic-color-1: #e08a42;
+    --topic-color-2: #c67c4e;
+    --topic-color-3: #6b8f71;
+    --topic-color-4: #a46842;
 
     /* Typography */
     --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-nav: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
     --fs-page-title: 40px;
+    --fs-back-label: 24px;
     --fs-card-title: 22px;
     --fs-greeting: 20px;
     --fs-nav-item: 20px;
@@ -128,6 +137,35 @@
   .site-header__title{
     font-weight: 700;
     font-size: var(--fs-page-title);
+    color: var(--color-text-on-dark);
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .site-header__back{
+    display: flex;
+    align-items: center;
+    gap: 19px;
+    min-width: 0;
+  }
+  .back-button{
+    flex-shrink: 0;
+    width: 34px;
+    height: 31px;
+    border-radius: 9px;
+    background: var(--color-text-on-dark);
+    color: var(--color-header-bg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform var(--transition-fast);
+  }
+  .back-button:hover, .back-button:focus-visible{ transform: translateX(-2px); }
+  .back-button svg{ width: 17px; height: 17px; }
+  .site-header__back-label{
+    font-weight: 700;
+    font-size: var(--fs-back-label, 24px);
     color: var(--color-text-on-dark);
     line-height: 1.1;
     white-space: nowrap;
@@ -254,10 +292,13 @@
     border-radius: var(--radius-nav-item);
     background: linear-gradient(180deg, var(--color-accent-1) 0%, var(--color-accent-2) 100%);
     transition: transform var(--transition-fast), filter var(--transition-fast);
+    border: 0;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
   }
-  a.nav-drawer__item{ cursor: pointer; }
-  a.nav-drawer__item:hover, a.nav-drawer__item:focus-visible{ transform: translateX(2px); filter: brightness(1.05); }
-  .nav-drawer__item--static{ opacity: 0.85; }
+  .nav-drawer__item:hover, .nav-drawer__item:focus-visible{ transform: translateX(2px); filter: brightness(1.05); }
+  .nav-drawer__item:active{ transform: translateX(2px) scale(0.98); }
   .nav-drawer__label{
     font-family: var(--font-nav);
     font-weight: 600;
@@ -265,6 +306,38 @@
     color: var(--color-text-on-dark);
   }
   .nav-drawer__icon{ width: 30px; height: 30px; color: var(--color-text-on-dark); }
+  .nav-drawer__icon--chevron{ width: 22px; height: 22px; transition: transform var(--transition-fast); flex-shrink: 0; margin-left: auto; }
+  [aria-expanded="true"] .nav-drawer__icon--chevron{ transform: rotate(180deg); }
+
+  .nav-drawer__submenu{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0 4px 6px 22px;
+  }
+  .nav-drawer__submenu[hidden]{ display: none; }
+  .nav-drawer__subitem{
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font-family: var(--font-nav);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--color-header-bg);
+    padding: 9px 10px;
+    border-radius: 8px;
+    transition: background-color var(--transition-fast), transform var(--transition-fast);
+  }
+  .nav-drawer__subitem:hover, .nav-drawer__subitem:focus-visible{
+    background: rgba(62, 22, 0, 0.09);
+    transform: translateX(2px);
+  }
+  .nav-drawer__subitem:active{ transform: translateX(2px) scale(0.98); }
 
   /* ===================================================================
      MAIN LAYOUT
@@ -307,6 +380,12 @@
   .card--hero{ width: 100%; min-height: 253px; }
   .card--half{ min-width: 0; min-height: 288px; }
   .card--wide{ width: 74.8%; min-height: 288px; }
+  .card--full{ width: 100%; min-height: 216px; }
+  .card__subtitle{
+    font-size: var(--fs-small);
+    color: var(--color-text-muted);
+    margin-bottom: 12px;
+  }
 
   .card__header{
     display: flex;
@@ -417,6 +496,7 @@
   .sentiment-chart__swatch{ width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
   .sentiment-chart__swatch--negative{ background: var(--color-negative); }
   .sentiment-chart__swatch--positive{ background: var(--color-positive); }
+  .sentiment-chart__swatch--neutral{ background: var(--color-neutral); }
   .sentiment-chart__row{ display: flex; flex-direction: column; gap: 5px; }
   .sentiment-chart__label{ font-size: var(--fs-small); font-weight: 600; color: var(--color-text-primary); }
   .sentiment-chart__track{
@@ -428,6 +508,7 @@
     background: var(--color-track);
   }
   .sentiment-chart__negative{ background: var(--color-negative); height: 100%; }
+  .sentiment-chart__neutral{ background: var(--color-neutral); height: 100%; }
   .sentiment-chart__positive{ background: var(--color-positive); height: 100%; }
   .sentiment-chart__values{ font-size: 12px; color: var(--color-text-muted); }
   .sentiment-chart__values strong{ color: var(--color-text-alert); font-weight: 700; }
@@ -467,6 +548,151 @@
   }
   .alert-list__item--medium .alert-list__badge{ background: #a4780f; }
 
+  /* --- Theme dominance stacked bars (Community Similarity) --- */
+  .theme-dist{ display: flex; flex-direction: column; gap: 16px; }
+  .theme-dist__row{ display: flex; flex-direction: column; gap: 6px; }
+  .theme-dist__label{ font-size: var(--fs-small); font-weight: 700; color: var(--color-text-primary); }
+  .theme-dist__track{
+    display: flex;
+    width: 100%;
+    height: 22px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--color-track);
+  }
+  .theme-dist__seg{ height: 100%; }
+  .theme-dist__seg--0{ background: var(--topic-color-0); }
+  .theme-dist__seg--1{ background: var(--topic-color-1); }
+  .theme-dist__seg--2{ background: var(--topic-color-2); }
+  .theme-dist__seg--3{ background: var(--topic-color-3); }
+  .theme-dist__seg--4{ background: var(--topic-color-4); }
+  .theme-dist__legend{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: var(--fs-small);
+    color: var(--color-text-muted);
+    margin-bottom: 14px;
+  }
+  .theme-dist__legend span{ display: inline-flex; align-items: center; gap: 6px; }
+  .theme-dist__swatch{ width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+
+  /* --- Community profile banner (Community Deep Dive) --- */
+  .profile-banner{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .profile-banner__eyebrow{
+    font-size: var(--fs-small);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+  }
+  .profile-banner__name{
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--color-text-primary);
+    margin-top: 2px;
+  }
+  .profile-banner__stats{ flex: 1 1 auto; justify-content: flex-end; }
+
+  /* ===================================================================
+     NOTIFICATIONS PANEL
+     =================================================================== */
+  .notif-panel{
+    position: fixed;
+    top: calc(var(--header-height) + 10px);
+    right: 16px;
+    width: 360px;
+    max-width: calc(100vw - 32px);
+    max-height: min(420px, calc(100vh - var(--header-height) - 30px));
+    overflow-y: auto;
+    background: var(--color-card-bg);
+    border-radius: var(--radius-card);
+    box-shadow: 0 16px 40px rgba(28, 16, 8, 0.28);
+    z-index: 55;
+    padding: 6px 6px 10px;
+  }
+  .notif-panel[hidden]{ display: none; }
+  .notif-panel__header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 10px 8px;
+  }
+  .notif-panel__title{ font-weight: 700; font-size: 17px; color: var(--color-text-primary); }
+  .notif-panel__close{
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--color-text-muted);
+    transition: background-color var(--transition-fast);
+  }
+  .notif-panel__close:hover, .notif-panel__close:focus-visible{ background: rgba(36,31,31,0.08); }
+  .notif-panel__close svg{ width: 16px; height: 16px; }
+  .notif-panel__list{ display: flex; flex-direction: column; gap: 8px; padding: 0 6px; }
+  .notif-panel__item{
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    background: #fbf2ee;
+    border: 1px solid #f2d9d0;
+  }
+  .notif-panel__item--medium{ background: #fbf6ee; border-color: #f0e4c8; }
+  .notif-panel__icon{ flex-shrink: 0; width: 26px; height: 26px; color: var(--color-text-alert); margin-top: 1px; }
+  .notif-panel__item--medium .notif-panel__icon{ color: #a4780f; }
+  .notif-panel__item-title{ font-size: 13.5px; font-weight: 700; color: var(--color-text-primary); line-height: 1.3; }
+  .notif-panel__item-meta{ font-size: 12px; color: var(--color-text-muted); margin-top: 3px; line-height: 1.4; }
+  .notif-panel__badge{
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--color-text-alert);
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+    align-self: flex-start;
+  }
+  .notif-panel__item--medium .notif-panel__badge{ background: #a4780f; }
+  .notif-panel__footer{
+    font-size: 12px;
+    color: var(--color-text-muted);
+    padding: 10px 12px 4px;
+    border-top: 1px solid var(--color-track);
+    margin-top: 4px;
+  }
+
+  /* ===================================================================
+     TOAST (placeholder nav items)
+     =================================================================== */
+  .toast{
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translate(-50%, 12px);
+    max-width: min(90vw, 420px);
+    background: var(--color-header-bg);
+    color: var(--color-text-on-dark);
+    font-size: 13.5px;
+    line-height: 1.4;
+    padding: 12px 18px;
+    border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(28, 16, 8, 0.35);
+    z-index: 70;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+  }
+  .toast[hidden]{ display: none; }
+  .toast--visible{ opacity: 1; transform: translate(-50%, 0); }
+
   /* ===================================================================
      FOOTER
      =================================================================== */
@@ -491,6 +717,7 @@
   @media (max-width: 1024px){
     :root{
       --fs-page-title: 32px;
+      --fs-back-label: 20px;
       --fs-card-title: 19px;
       --fs-greeting: 17px;
       --fs-nav-item: 18px;
@@ -507,6 +734,7 @@
     .hero-stats__item:nth-child(3){ border-left: none; border-top: 1px solid var(--color-track); padding-top: 14px; }
     .hero-stats__item:nth-child(4){ border-top: 1px solid var(--color-track); padding-top: 14px; }
     .site-header__brand{ gap: 12px; }
+    .site-header__back{ gap: 12px; }
   }
 
   /* ===================================================================
@@ -515,6 +743,7 @@
   @media (max-width: 768px){
     :root{
       --fs-page-title: 24px;
+      --fs-back-label: 16px;
       --fs-card-title: 17px;
       --fs-greeting: 14px;
       --fs-nav-item: 17px;
@@ -546,6 +775,12 @@
     .alert-list__badge{ margin-left: 48px; }
 
     .nav-drawer__panel{ width: 88vw; }
+
+    .profile-banner{ flex-direction: column; align-items: flex-start; }
+    .profile-banner__stats{ width: 100%; justify-content: flex-start; }
+    .theme-dist__track{ height: 16px; }
+    .theme-dist__legend{ gap: 10px; }
+    .notif-panel{ right: 10px; left: 10px; width: auto; max-width: none; top: calc(var(--header-height) + 6px); }
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -557,8 +792,8 @@
 
   <header class="site-header">
     <div class="site-header__inner">
-      <div class="site-header__brand">
-        <a class="site-header__logo" href="#" aria-label="Burnout Discourse Monitor home">
+      <div class="site-header__brand" data-header-variant="overview">
+        <a class="site-header__logo" href="#" aria-label="Burnout Discourse Monitor home" data-goto-view="overview">
           <svg viewBox="0 0 34 28" xmlns="http://www.w3.org/2000/svg">
             <path d="M2 4a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H14l-7 7v-7H6a4 4 0 0 1-4-4V4Z" fill="#F7F5EF"/>
             <path d="M7 10.2h3.6l1.8-3.6 2.7 6.2 1.8-4.4h5.4" stroke="#3E1600" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -566,8 +801,14 @@
         </a>
         <h1 class="site-header__title">Burnout Discourse Monitor</h1>
       </div>
+      <div class="site-header__back" data-header-variant="sub" hidden>
+        <a class="back-button" href="#overview" data-goto-view="overview" aria-label="Back to Overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M15 5 8 12l7 7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="site-header__back-label" href="#overview" data-goto-view="overview">Back to Overview</a>
+      </div>
       <div class="site-header__actions">
-        <button class="site-header__notification" type="button" aria-label="View notifications">
+        <button class="site-header__notification" type="button" id="notifBell" aria-label="View notifications" aria-haspopup="true" aria-expanded="false" aria-controls="notifPanel">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
             <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M13.73 21a2 2 0 0 1-3.46 0" stroke-linecap="round" stroke-linejoin="round"/>
@@ -607,46 +848,100 @@
       <p class="nav-drawer__heading">Main Menu</p>
       <ul class="nav-drawer__list">
         <li>
-          <a class="nav-drawer__item" href="#">
+          <button class="nav-drawer__item" type="button" id="deepDiveToggle" aria-expanded="false" aria-controls="deepDiveSubmenu">
             <span class="nav-drawer__label">Community Deep Dive</span>
-            <svg class="nav-drawer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 5h16v11H9l-4 4V5Z" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9h8M8 12.5h5" stroke-width="1.6" stroke-linecap="round"/></svg>
-          </a>
+            <svg class="nav-drawer__icon nav-drawer__icon--chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="nav-drawer__submenu" id="deepDiveSubmenu" hidden>
+            <li><button class="nav-drawer__subitem" type="button" data-community="senior">Senior Developers</button></li>
+            <li><button class="nav-drawer__subitem" type="button" data-community="junior">Junior Developers</button></li>
+            <li><button class="nav-drawer__subitem" type="button" data-action="toast" data-toast-msg="This sub-item is a placeholder from the source template — not part of the analysis.">Lorem Ipsum</button></li>
+            <li><button class="nav-drawer__subitem" type="button" data-action="toast" data-toast-msg="This sub-item is a placeholder from the source template — not part of the analysis.">Lorem Ipsum</button></li>
+          </ul>
         </li>
         <li>
-          <a class="nav-drawer__item" href="#">
+          <a class="nav-drawer__item" href="#similarity" data-goto-view="similarity">
             <span class="nav-drawer__label">Comparative Analysis</span>
             <svg class="nav-drawer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 5h16v11H9l-4 4V5Z" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9h8M8 12.5h5" stroke-width="1.6" stroke-linecap="round"/></svg>
           </a>
         </li>
         <li>
-          <div class="nav-drawer__item nav-drawer__item--static">
+          <button class="nav-drawer__item" type="button" data-action="toast" data-toast-msg="“Lorem Ipsum” is a placeholder item from the source template — not part of the analysis.">
             <span class="nav-drawer__label">Lorem Ipsum</span>
             <svg class="nav-drawer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2" stroke-width="1.6"/><path d="M3.5 9.5h17M9 9.5V20" stroke-width="1.6"/></svg>
-          </div>
+          </button>
         </li>
         <li>
-          <div class="nav-drawer__item nav-drawer__item--static">
+          <button class="nav-drawer__item" type="button" data-action="toast" data-toast-msg="“View Menu” is a placeholder item from the source template — not part of the analysis.">
             <span class="nav-drawer__label">View&nbsp; Menu</span>
             <svg class="nav-drawer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 5h16v11H9l-4 4V5Z" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9h8M8 12.5h5" stroke-width="1.6" stroke-linecap="round"/></svg>
-          </div>
+          </button>
         </li>
         <li>
-          <div class="nav-drawer__item nav-drawer__item--static">
+          <button class="nav-drawer__item" type="button" id="notifNavItem" data-action="toggle-notifications" aria-haspopup="true" aria-expanded="false" aria-controls="notifPanel">
             <span class="nav-drawer__label">View Notifications</span>
             <svg class="nav-drawer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 5h16v11H9l-4 4V5Z" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9h8M8 12.5h5" stroke-width="1.6" stroke-linecap="round"/></svg>
-          </div>
+          </button>
         </li>
       </ul>
     </div>
   </nav>
 
+  <div class="notif-panel" id="notifPanel" hidden role="dialog" aria-label="Notifications">
+    <div class="notif-panel__header">
+      <p class="notif-panel__title">Notifications</p>
+      <button class="notif-panel__close" type="button" id="notifClose" aria-label="Close notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <ul class="notif-panel__list">
+      <li class="notif-panel__item">
+        <svg class="notif-panel__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3 22 20H2L12 3Z" fill="currentColor" opacity=".14"/>
+          <path d="M12 3 22 20H2L12 3Zm0 5.5v6M12 17v.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <p class="notif-panel__item-title">Toxic and Understaffed Workplace Conditions</p>
+          <p class="notif-panel__item-meta">75.0% negative sentiment across 428 posts — highest severity this cycle</p>
+        </div>
+        <span class="notif-panel__badge">High</span>
+      </li>
+      <li class="notif-panel__item notif-panel__item--medium">
+        <svg class="notif-panel__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3 22 20H2L12 3Z" fill="currentColor" opacity=".14"/>
+          <path d="M12 3 22 20H2L12 3Zm0 5.5v6M12 17v.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <p class="notif-panel__item-title">Compensation, Overtime &amp; Work-Life Balance</p>
+          <p class="notif-panel__item-meta">50.9% negative sentiment and the highest volume this cycle at 907 posts</p>
+        </div>
+        <span class="notif-panel__badge">Watch</span>
+      </li>
+      <li class="notif-panel__item notif-panel__item--medium">
+        <svg class="notif-panel__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3 22 20H2L12 3Z" fill="currentColor" opacity=".14"/>
+          <path d="M12 3 22 20H2L12 3Zm0 5.5v6M12 17v.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <p class="notif-panel__item-title">Burnout and Exhaustion in Technical Work</p>
+          <p class="notif-panel__item-meta">50.2% negative sentiment across 438 posts — trending near parity with positive discourse</p>
+        </div>
+        <span class="notif-panel__badge">Watch</span>
+      </li>
+    </ul>
+    <p class="notif-panel__footer">Same 3 alerts as the Critical Alerts card, based on the current corpus.</p>
+  </div>
+
+  <div class="toast" id="toast" hidden aria-live="polite"></div>
+
   <main class="dashboard__container">
+   <div class="view" id="view-overview" data-view="overview">
     <div class="dashboard__main">
 
       <!-- Community Health Summary -->
       <section class="card card--hero" aria-labelledby="hero-title">
         <div class="card__header">
-          <h2 class="card__title" id="hero-title">Community Health Summary</h2>
+          <h2 class="card__title" id="hero-title" tabindex="-1">Community Health Summary</h2>
           <button class="card__action" type="button" aria-label="Community Health Summary card options">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="2.4" rx="1.2"/><rect x="3" y="10.8" width="18" height="2.4" rx="1.2"/><rect x="3" y="16.6" width="18" height="2.4" rx="1.2"/></svg>
           </button>
@@ -820,6 +1115,359 @@
       </section>
 
     </div>
+   </div>
+   <div class="view" id="view-profile" data-view="profile" hidden>
+    <div class="dashboard__main">
+
+      <!-- Community Profile banner -->
+      <section class="card card--hero" aria-labelledby="profile-hero-title">
+        <div class="card__header">
+          <h2 class="card__title" id="profile-hero-title" tabindex="-1">Community Profile</h2>
+          <button class="card__action" type="button" aria-label="Community Profile card options">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="2.4" rx="1.2"/><rect x="3" y="10.8" width="18" height="2.4" rx="1.2"/><rect x="3" y="16.6" width="18" height="2.4" rx="1.2"/></svg>
+          </button>
+        </div>
+        <div class="card__body">
+          <div class="profile-banner">
+            <div class="profile-banner__id">
+              <p class="profile-banner__eyebrow" id="profileEyebrow">Featured community · r/ExperiencedDevs</p>
+              <p class="profile-banner__name" id="profileName">Senior Developers</p>
+            </div>
+            <div class="hero-stats profile-banner__stats">
+              <div class="hero-stats__item">
+                <p class="hero-stats__value" id="profileStatPosts">425</p>
+                <p class="hero-stats__label">Posts Analyzed</p>
+              </div>
+              <div class="hero-stats__item">
+                <p class="hero-stats__value" id="profileStatShare">15.1%</p>
+                <p class="hero-stats__label">Share of Corpus</p>
+              </div>
+              <div class="hero-stats__item">
+                <p class="hero-stats__value" id="profileStatSentiment">48.7%</p>
+                <p class="hero-stats__label">Positive Sentiment</p>
+              </div>
+              <div class="hero-stats__item">
+                <p class="hero-stats__value" id="profileStatThemePct">64.9%</p>
+                <p class="hero-stats__label" id="profileStatThemeLabel">Compensation, Overtime &amp; Work-Life Balance — Dominant Theme</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="dashboard__row">
+        <!-- Topic Distribution -->
+        <section class="card card--half" aria-labelledby="topic-dist-title">
+          <div class="card__header">
+            <h2 class="card__title" id="topic-dist-title">Topic Distribution</h2>
+            <button class="card__action" type="button" aria-label="Topic Distribution card options">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="2.4" rx="1.2"/><rect x="3" y="10.8" width="18" height="2.4" rx="1.2"/><rect x="3" y="16.6" width="18" height="2.4" rx="1.2"/></svg>
+            </button>
+          </div>
+          <div class="card__body">
+            <p class="card__subtitle" id="profileTopicSubtitle">Share of Senior Developers posts by theme</p>
+            <ul class="bar-chart" id="profileTopicList">
+              <li class="bar-chart__row">
+                <span class="bar-chart__label">Compensation, Overtime &amp; Work-Life Balance</span>
+                <span class="bar-chart__value">64.9%</span>
+                <span class="bar-chart__track"><span class="bar-chart__fill" style="width:100%"></span></span>
+              </li>
+              <li class="bar-chart__row">
+                <span class="bar-chart__label">Management and Team Dynamics</span>
+                <span class="bar-chart__value">14.4%</span>
+                <span class="bar-chart__track"><span class="bar-chart__fill" style="width:22.2%"></span></span>
+              </li>
+              <li class="bar-chart__row">
+                <span class="bar-chart__label">Burnout and Exhaustion in Technical Work</span>
+                <span class="bar-chart__value">9.9%</span>
+                <span class="bar-chart__track"><span class="bar-chart__fill" style="width:15.3%"></span></span>
+              </li>
+              <li class="bar-chart__row">
+                <span class="bar-chart__label">Career Advice and Job Transitions</span>
+                <span class="bar-chart__value">7.5%</span>
+                <span class="bar-chart__track"><span class="bar-chart__fill" style="width:11.6%"></span></span>
+              </li>
+              <li class="bar-chart__row">
+                <span class="bar-chart__label">Toxic and Understaffed Workplace Conditions</span>
+                <span class="bar-chart__value">3.3%</span>
+                <span class="bar-chart__track"><span class="bar-chart__fill" style="width:5.1%"></span></span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Sentiment by Topic -->
+        <section class="card card--half" aria-labelledby="sent-by-topic-title">
+          <div class="card__header">
+            <h2 class="card__title" id="sent-by-topic-title">Sentiment by Topic</h2>
+            <button class="card__action" type="button" aria-label="Sentiment by Topic card options">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="2.4" rx="1.2"/><rect x="3" y="10.8" width="18" height="2.4" rx="1.2"/><rect x="3" y="16.6" width="18" height="2.4" rx="1.2"/></svg>
+            </button>
+          </div>
+          <div class="card__body">
+            <p class="card__subtitle">Corpus-wide negative/positive split, for context</p>
+            <div class="sentiment-chart__legend">
+              <span><span class="sentiment-chart__swatch sentiment-chart__swatch--negative"></span>Negative</span>
+              <span><span class="sentiment-chart__swatch sentiment-chart__swatch--positive"></span>Positive</span>
+            </div>
+            <ul class="sentiment-chart">
+              <li class="sentiment-chart__row">
+                <span class="sentiment-chart__label">Toxic and Understaffed Workplace Conditions</span>
+                <span class="sentiment-chart__track">
+                  <span class="sentiment-chart__negative" style="width:75%"></span>
+                  <span class="sentiment-chart__positive" style="width:22.7%"></span>
+                </span>
+                <span class="sentiment-chart__values"><strong>75.0%</strong> negative · 22.7% positive</span>
+              </li>
+              <li class="sentiment-chart__row">
+                <span class="sentiment-chart__label">Management and Team Dynamics</span>
+                <span class="sentiment-chart__track">
+                  <span class="sentiment-chart__negative" style="width:29.8%"></span>
+                  <span class="sentiment-chart__positive" style="width:68.6%"></span>
+                </span>
+                <span class="sentiment-chart__values"><strong>29.8%</strong> negative · 68.6% positive</span>
+              </li>
+              <li class="sentiment-chart__row">
+                <span class="sentiment-chart__label">Compensation, Overtime &amp; Work-Life Balance</span>
+                <span class="sentiment-chart__track">
+                  <span class="sentiment-chart__negative" style="width:50.9%"></span>
+                  <span class="sentiment-chart__positive" style="width:46.9%"></span>
+                </span>
+                <span class="sentiment-chart__values"><strong>50.9%</strong> negative · 46.9% positive</span>
+              </li>
+              <li class="sentiment-chart__row">
+                <span class="sentiment-chart__label">Burnout and Exhaustion in Technical Work</span>
+                <span class="sentiment-chart__track">
+                  <span class="sentiment-chart__negative" style="width:50.2%"></span>
+                  <span class="sentiment-chart__positive" style="width:47.7%"></span>
+                </span>
+                <span class="sentiment-chart__values"><strong>50.2%</strong> negative · 47.7% positive</span>
+              </li>
+              <li class="sentiment-chart__row">
+                <span class="sentiment-chart__label">Career Advice and Job Transitions</span>
+                <span class="sentiment-chart__track">
+                  <span class="sentiment-chart__negative" style="width:47.8%"></span>
+                  <span class="sentiment-chart__positive" style="width:46.6%"></span>
+                </span>
+                <span class="sentiment-chart__values"><strong>47.8%</strong> negative · 46.6% positive</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- Topic Trend: Management and Team Dynamics -->
+      <section class="card card--full" aria-labelledby="topic-trend-title">
+        <div class="card__header">
+          <h2 class="card__title" id="topic-trend-title">Topic Trend: Management and Team Dynamics</h2>
+          <button class="card__action" type="button" aria-label="Topic Trend card options">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="2.4" rx="1.2"/><rect x="3" y="10.8" width="18" height="2.4" rx="1.2"/><rect x="3" y="16.6" width="18" height="2.4" rx="1.2"/></svg>
+          </button>
+        </div>
+        <div class="card__body">
+          <p class="card__subtitle">Share of each community's posts dominated by this theme</p>
+          <ul class="bar-chart">
+            <li class="bar-chart__row">
+              <span class="bar-chart__label">IT / General Career</span>
+              <span class="bar-chart__value">60.5%</span>
+              <span class="bar-chart__track"><span class="bar-chart__fill" style="width:100%"></span></span>
+            </li>
+            <li class="bar-chart__row">
+              <span class="bar-chart__label">Software Development</span>
+              <span class="bar-chart__value">30.8%</span>
+              <span class="bar-chart__track"><span class="bar-chart__fill" style="width:50.9%"></span></span>
+            </li>
+            <li class="bar-chart__row">
+              <span class="bar-chart__label">Software Development (Senior)</span>
+              <span class="bar-chart__value">14.4%</span>
+              <span class="bar-chart__track"><span class="bar-chart__fill" style="width:23.8%"></span></span>
+            </li>
+            <li class="bar-chart__row">
+              <span class="bar-chart__label">Web Development</span>
+              <span class="bar-chart__value">8.6%</span>
+              <span class="bar-chart__track"><span class="bar-chart__fill" style="width:14.2%"></span></span>
+            </li>
+            <li class="bar-chart__row">
+              <span class="bar-chart__label">Software Development (Hacker News)</span>
+              <span class="bar-chart__value">5.3%</span>
+              <span class="bar-chart__track"><span class="bar-chart__fill" style="width:8.8%"></span></span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+   </div>
+   <div class="view" id="view-similarity" data-view="similarity" hidden>
+    <div class="dashboard__main">
+
+      <!-- Community Similarity banner -->
+      <section class="card card--hero" aria-labelledby="similarity-hero-title">
+        <div class="card__header">
+          <h2 class="card__title" id="similarity-hero-title" tabindex="-1">Community Similarity</h2>
+          <button class="card__action" type="button" aria-label="Community Similarity card options">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="2.4" rx="1.2"/><rect x="3" y="10.8" width="18" height="2.4" rx="1.2"/><rect x="3" y="16.6" width="18" height="2.4" rx="1.2"/></svg>
+          </button>
+        </div>
+        <div class="card__body">
+          <div class="hero-stats">
+            <div class="hero-stats__item">
+              <p class="hero-stats__value">5</p>
+              <p class="hero-stats__label">Communities Compared</p>
+            </div>
+            <div class="hero-stats__item">
+              <p class="hero-stats__value">0.96</p>
+              <p class="hero-stats__label">Highest Similarity — SW&nbsp;Dev &amp; SW&nbsp;Dev (Senior)</p>
+            </div>
+            <div class="hero-stats__item">
+              <p class="hero-stats__value">0.80</p>
+              <p class="hero-stats__label">Most Distinct Pair — IT/General &amp; Web&nbsp;Dev</p>
+            </div>
+            <div class="hero-stats__item">
+              <p class="hero-stats__value">0.88</p>
+              <p class="hero-stats__label">Average Pairwise Similarity</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sentiment Distribution by Community -->
+      <section class="card card--full" aria-labelledby="sent-by-comm-title">
+        <div class="card__header">
+          <h2 class="card__title" id="sent-by-comm-title">Sentiment Distribution by Community</h2>
+          <button class="card__action" type="button" aria-label="Sentiment Distribution by Community card options">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="2.4" rx="1.2"/><rect x="3" y="10.8" width="18" height="2.4" rx="1.2"/><rect x="3" y="16.6" width="18" height="2.4" rx="1.2"/></svg>
+          </button>
+        </div>
+        <div class="card__body">
+          <div class="sentiment-chart__legend">
+            <span><span class="sentiment-chart__swatch sentiment-chart__swatch--negative"></span>Negative</span>
+            <span><span class="sentiment-chart__swatch sentiment-chart__swatch--neutral"></span>Neutral</span>
+            <span><span class="sentiment-chart__swatch sentiment-chart__swatch--positive"></span>Positive</span>
+          </div>
+          <ul class="sentiment-chart">
+            <li class="sentiment-chart__row">
+              <span class="sentiment-chart__label">Software Development (Hacker News)</span>
+              <span class="sentiment-chart__track">
+                <span class="sentiment-chart__negative" style="width:59.8%"></span>
+                <span class="sentiment-chart__neutral" style="width:3.4%"></span>
+                <span class="sentiment-chart__positive" style="width:36.8%"></span>
+              </span>
+              <span class="sentiment-chart__values"><strong>59.8%</strong> negative · 3.4% neutral · 36.8% positive</span>
+            </li>
+            <li class="sentiment-chart__row">
+              <span class="sentiment-chart__label">Software Development (Senior)</span>
+              <span class="sentiment-chart__track">
+                <span class="sentiment-chart__negative" style="width:49.2%"></span>
+                <span class="sentiment-chart__neutral" style="width:2.1%"></span>
+                <span class="sentiment-chart__positive" style="width:48.7%"></span>
+              </span>
+              <span class="sentiment-chart__values"><strong>49.2%</strong> negative · 2.1% neutral · 48.7% positive</span>
+            </li>
+            <li class="sentiment-chart__row">
+              <span class="sentiment-chart__label">Software Development</span>
+              <span class="sentiment-chart__track">
+                <span class="sentiment-chart__negative" style="width:44.8%"></span>
+                <span class="sentiment-chart__neutral" style="width:1.9%"></span>
+                <span class="sentiment-chart__positive" style="width:53.3%"></span>
+              </span>
+              <span class="sentiment-chart__values"><strong>44.8%</strong> negative · 1.9% neutral · 53.3% positive</span>
+            </li>
+            <li class="sentiment-chart__row">
+              <span class="sentiment-chart__label">IT / General Career</span>
+              <span class="sentiment-chart__track">
+                <span class="sentiment-chart__negative" style="width:32.8%"></span>
+                <span class="sentiment-chart__neutral" style="width:1.7%"></span>
+                <span class="sentiment-chart__positive" style="width:65.5%"></span>
+              </span>
+              <span class="sentiment-chart__values"><strong>32.8%</strong> negative · 1.7% neutral · 65.5% positive</span>
+            </li>
+            <li class="sentiment-chart__row">
+              <span class="sentiment-chart__label">Web Development</span>
+              <span class="sentiment-chart__track">
+                <span class="sentiment-chart__negative" style="width:27.6%"></span>
+                <span class="sentiment-chart__neutral" style="width:0%"></span>
+                <span class="sentiment-chart__positive" style="width:72.4%"></span>
+              </span>
+              <span class="sentiment-chart__values"><strong>27.6%</strong> negative · 0.0% neutral · 72.4% positive</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Theme Dominance by Community -->
+      <section class="card card--full" aria-labelledby="theme-dom-title">
+        <div class="card__header">
+          <h2 class="card__title" id="theme-dom-title">Theme Dominance by Community</h2>
+          <button class="card__action" type="button" aria-label="Theme Dominance by Community card options">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="2.4" rx="1.2"/><rect x="3" y="10.8" width="18" height="2.4" rx="1.2"/><rect x="3" y="16.6" width="18" height="2.4" rx="1.2"/></svg>
+          </button>
+        </div>
+        <div class="card__body">
+          <div class="theme-dist__legend">
+            <span><span class="theme-dist__swatch" style="background:var(--topic-color-0)"></span>Toxic / Understaffed</span>
+            <span><span class="theme-dist__swatch" style="background:var(--topic-color-1)"></span>Burnout / Exhaustion</span>
+            <span><span class="theme-dist__swatch" style="background:var(--topic-color-2)"></span>Career Advice</span>
+            <span><span class="theme-dist__swatch" style="background:var(--topic-color-3)"></span>Management / Team Dynamics</span>
+            <span><span class="theme-dist__swatch" style="background:var(--topic-color-4)"></span>Compensation / Overtime / WLB</span>
+          </div>
+          <ul class="theme-dist">
+            <li class="theme-dist__row">
+              <span class="theme-dist__label">Software Development (Hacker News)</span>
+              <span class="theme-dist__track">
+                <span class="theme-dist__seg theme-dist__seg--0" style="width:28.9%" title="Toxic / Understaffed: 28.9%"></span>
+                <span class="theme-dist__seg theme-dist__seg--1" style="width:22.8%" title="Burnout / Exhaustion: 22.8%"></span>
+                <span class="theme-dist__seg theme-dist__seg--2" style="width:25.5%" title="Career Advice: 25.5%"></span>
+                <span class="theme-dist__seg theme-dist__seg--3" style="width:5.3%" title="Management / Team Dynamics: 5.3%"></span>
+                <span class="theme-dist__seg theme-dist__seg--4" style="width:17.5%" title="Compensation / Overtime / WLB: 17.5%"></span>
+              </span>
+            </li>
+            <li class="theme-dist__row">
+              <span class="theme-dist__label">Software Development (Senior)</span>
+              <span class="theme-dist__track">
+                <span class="theme-dist__seg theme-dist__seg--0" style="width:3.3%" title="Toxic / Understaffed: 3.3%"></span>
+                <span class="theme-dist__seg theme-dist__seg--1" style="width:9.9%" title="Burnout / Exhaustion: 9.9%"></span>
+                <span class="theme-dist__seg theme-dist__seg--2" style="width:7.5%" title="Career Advice: 7.5%"></span>
+                <span class="theme-dist__seg theme-dist__seg--3" style="width:14.4%" title="Management / Team Dynamics: 14.4%"></span>
+                <span class="theme-dist__seg theme-dist__seg--4" style="width:64.9%" title="Compensation / Overtime / WLB: 64.9%"></span>
+              </span>
+            </li>
+            <li class="theme-dist__row">
+              <span class="theme-dist__label">Software Development</span>
+              <span class="theme-dist__track">
+                <span class="theme-dist__seg theme-dist__seg--0" style="width:6.1%" title="Toxic / Understaffed: 6.1%"></span>
+                <span class="theme-dist__seg theme-dist__seg--1" style="width:9.7%" title="Burnout / Exhaustion: 9.7%"></span>
+                <span class="theme-dist__seg theme-dist__seg--2" style="width:1.7%" title="Career Advice: 1.7%"></span>
+                <span class="theme-dist__seg theme-dist__seg--3" style="width:30.8%" title="Management / Team Dynamics: 30.8%"></span>
+                <span class="theme-dist__seg theme-dist__seg--4" style="width:51.8%" title="Compensation / Overtime / WLB: 51.8%"></span>
+              </span>
+            </li>
+            <li class="theme-dist__row">
+              <span class="theme-dist__label">IT / General Career</span>
+              <span class="theme-dist__track">
+                <span class="theme-dist__seg theme-dist__seg--0" style="width:3.1%" title="Toxic / Understaffed: 3.1%"></span>
+                <span class="theme-dist__seg theme-dist__seg--1" style="width:3.1%" title="Burnout / Exhaustion: 3.1%"></span>
+                <span class="theme-dist__seg theme-dist__seg--2" style="width:4.2%" title="Career Advice: 4.2%"></span>
+                <span class="theme-dist__seg theme-dist__seg--3" style="width:60.5%" title="Management / Team Dynamics: 60.5%"></span>
+                <span class="theme-dist__seg theme-dist__seg--4" style="width:29.1%" title="Compensation / Overtime / WLB: 29.1%"></span>
+              </span>
+            </li>
+            <li class="theme-dist__row">
+              <span class="theme-dist__label">Web Development</span>
+              <span class="theme-dist__track">
+                <span class="theme-dist__seg theme-dist__seg--0" style="width:0%" title="Toxic / Understaffed: 0.0%"></span>
+                <span class="theme-dist__seg theme-dist__seg--1" style="width:77.6%" title="Burnout / Exhaustion: 77.6%"></span>
+                <span class="theme-dist__seg theme-dist__seg--2" style="width:1.7%" title="Career Advice: 1.7%"></span>
+                <span class="theme-dist__seg theme-dist__seg--3" style="width:8.6%" title="Management / Team Dynamics: 8.6%"></span>
+                <span class="theme-dist__seg theme-dist__seg--4" style="width:12.1%" title="Compensation / Overtime / WLB: 12.1%"></span>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+   </div>
   </main>
 
   <footer class="site-footer">
@@ -836,6 +1484,8 @@
     var drawer = document.getElementById('mainNav');
     var scrim = drawer.querySelector('[data-drawer-close]');
     var firstLink = drawer.querySelector('.nav-drawer__item');
+    var deepDiveToggle = document.getElementById('deepDiveToggle');
+    var deepDiveSubmenu = document.getElementById('deepDiveSubmenu');
 
     function openDrawer() {
       drawer.classList.add('nav-drawer--open');
@@ -851,6 +1501,10 @@
       document.body.classList.remove('no-scroll');
       document.removeEventListener('keydown', onKeydown);
       toggle.focus();
+      if (deepDiveToggle && deepDiveSubmenu) {
+        deepDiveToggle.setAttribute('aria-expanded', 'false');
+        deepDiveSubmenu.hidden = true;
+      }
     }
 
     function onKeydown(e) {
@@ -863,6 +1517,219 @@
     });
 
     scrim.addEventListener('click', closeDrawer);
+
+    /* ---- View routing: Overview / Community Deep Dive / Comparative Analysis ---- */
+    var VIEWS = ['overview', 'profile', 'similarity'];
+    var TITLES = {
+      overview: 'Burnout Discourse Monitor — HR Operations Dashboard',
+      profile: 'Community Profile — Burnout Discourse Monitor',
+      similarity: 'Community Similarity — Burnout Discourse Monitor'
+    };
+    var FOCUS_ID = {
+      overview: 'hero-title',
+      profile: 'profile-hero-title',
+      similarity: 'similarity-hero-title'
+    };
+    var headerBrand = document.querySelector('[data-header-variant="overview"]');
+    var headerBack = document.querySelector('[data-header-variant="sub"]');
+
+    function showView(name, opts) {
+      if (VIEWS.indexOf(name) === -1) { name = 'overview'; }
+      opts = opts || {};
+      VIEWS.forEach(function (v) {
+        var el = document.getElementById('view-' + v);
+        if (el) { el.hidden = (v !== name); }
+      });
+      var isSub = name !== 'overview';
+      if (headerBrand) { headerBrand.hidden = isSub; }
+      if (headerBack) { headerBack.hidden = !isSub; }
+      document.title = TITLES[name] || TITLES.overview;
+      history.replaceState(null, '', name === 'overview' ? '#' : '#' + name);
+      if (!opts.skipScroll) { window.scrollTo(0, 0); }
+      if (!opts.skipFocus) {
+        var target = document.getElementById(FOCUS_ID[name]);
+        if (target) { target.focus(); }
+      }
+    }
+
+    var gotoEls = document.querySelectorAll('[data-goto-view]');
+    for (var gi = 0; gi < gotoEls.length; gi++) {
+      gotoEls[gi].addEventListener('click', (function (el) {
+        return function (e) {
+          e.preventDefault();
+          var wasOpen = drawer.classList.contains('nav-drawer--open');
+          if (wasOpen) { closeDrawer(); }
+          showView(el.getAttribute('data-goto-view'));
+        };
+      })(gotoEls[gi]));
+    }
+
+    /* ---- Notifications panel (header bell + drawer "View Notifications") ---- */
+    var notifPanel = document.getElementById('notifPanel');
+    var notifBell = document.getElementById('notifBell');
+    var notifNavItem = document.getElementById('notifNavItem');
+    var notifClose = document.getElementById('notifClose');
+    var notifTriggers = [notifBell, notifNavItem];
+
+    function setNotifExpanded(isOpen) {
+      for (var i = 0; i < notifTriggers.length; i++) {
+        if (notifTriggers[i]) { notifTriggers[i].setAttribute('aria-expanded', String(isOpen)); }
+      }
+    }
+
+    function openNotifs() {
+      notifPanel.hidden = false;
+      setNotifExpanded(true);
+      document.addEventListener('keydown', onNotifKeydown);
+      document.addEventListener('click', onDocClickForNotifs, true);
+      if (notifClose) { notifClose.focus(); }
+    }
+
+    function closeNotifs(opts) {
+      opts = opts || {};
+      notifPanel.hidden = true;
+      setNotifExpanded(false);
+      document.removeEventListener('keydown', onNotifKeydown);
+      document.removeEventListener('click', onDocClickForNotifs, true);
+      if (!opts.skipFocus && opts.returnFocusTo) { opts.returnFocusTo.focus(); }
+    }
+
+    function onNotifKeydown(e) {
+      if (e.key === 'Escape') { closeNotifs({ returnFocusTo: notifBell }); }
+    }
+
+    function onDocClickForNotifs(e) {
+      if (notifPanel.hidden) { return; }
+      if (notifPanel.contains(e.target) || e.target === notifBell || e.target === notifNavItem) { return; }
+      closeNotifs();
+    }
+
+    function toggleNotifs(trigger) {
+      var isOpen = !notifPanel.hidden;
+      if (isOpen) { closeNotifs({ returnFocusTo: trigger }); }
+      else {
+        var drawerOpen = drawer.classList.contains('nav-drawer--open');
+        if (drawerOpen) { closeDrawer(); }
+        openNotifs();
+      }
+    }
+
+    if (notifBell) { notifBell.addEventListener('click', function () { toggleNotifs(notifBell); }); }
+    if (notifNavItem) { notifNavItem.addEventListener('click', function () { toggleNotifs(notifNavItem); }); }
+    if (notifClose) { notifClose.addEventListener('click', function () { closeNotifs({ returnFocusTo: notifBell }); }); }
+
+    /* ---- Toast (placeholder nav items: Lorem Ipsum / View Menu) ---- */
+    var toastEl = document.getElementById('toast');
+    var toastTimer = null;
+    function showToast(msg) {
+      if (!toastEl) { return; }
+      toastEl.textContent = msg;
+      toastEl.hidden = false;
+      window.clearTimeout(toastTimer);
+      window.setTimeout(function () { toastEl.classList.add('toast--visible'); }, 10);
+      toastTimer = window.setTimeout(function () {
+        toastEl.classList.remove('toast--visible');
+        window.setTimeout(function () { toastEl.hidden = true; }, 250);
+      }, 3200);
+    }
+
+    var toastEls = document.querySelectorAll('[data-action="toast"]');
+    for (var ti = 0; ti < toastEls.length; ti++) {
+      toastEls[ti].addEventListener('click', (function (el) {
+        return function () {
+          var wasOpen = drawer.classList.contains('nav-drawer--open');
+          if (wasOpen) { closeDrawer(); }
+          showToast(el.getAttribute('data-toast-msg') || 'This item is a placeholder from the source template.');
+        };
+      })(toastEls[ti]));
+    }
+
+    /* ---- Community Deep Dive accordion + per-community profile data ---- */
+    if (deepDiveToggle && deepDiveSubmenu) {
+      deepDiveToggle.addEventListener('click', function () {
+        var isOpen = deepDiveToggle.getAttribute('aria-expanded') === 'true';
+        deepDiveToggle.setAttribute('aria-expanded', String(!isOpen));
+        deepDiveSubmenu.hidden = isOpen;
+      });
+    }
+
+    var COMMUNITY_PROFILES = {
+      senior: {
+        displayName: 'Senior Developers',
+        subreddit: 'r/ExperiencedDevs',
+        posts: '425',
+        shareOfCorpus: '15.1%',
+        positiveSentiment: '48.7%',
+        dominantThemePct: '64.9%',
+        dominantThemeLabel: 'Compensation, Overtime & Work-Life Balance — Dominant Theme',
+        topicSubtitle: "Share of Senior Developers posts by theme",
+        topics: [
+          { label: 'Compensation, Overtime &amp; Work-Life Balance', pct: 64.9 },
+          { label: 'Management and Team Dynamics', pct: 14.4 },
+          { label: 'Burnout and Exhaustion in Technical Work', pct: 9.9 },
+          { label: 'Career Advice and Job Transitions', pct: 7.5 },
+          { label: 'Toxic and Understaffed Workplace Conditions', pct: 3.3 }
+        ]
+      },
+      junior: {
+        displayName: 'Junior Developers',
+        subreddit: 'r/cscareerquestions',
+        posts: '413',
+        shareOfCorpus: '14.7%',
+        positiveSentiment: '53.3%',
+        dominantThemePct: '51.8%',
+        dominantThemeLabel: 'Compensation, Overtime & Work-Life Balance — Dominant Theme',
+        topicSubtitle: "Share of Junior Developers posts by theme",
+        topics: [
+          { label: 'Compensation, Overtime &amp; Work-Life Balance', pct: 51.8 },
+          { label: 'Management and Team Dynamics', pct: 30.8 },
+          { label: 'Burnout and Exhaustion in Technical Work', pct: 9.7 },
+          { label: 'Toxic and Understaffed Workplace Conditions', pct: 6.1 },
+          { label: 'Career Advice and Job Transitions', pct: 1.7 }
+        ]
+      }
+    };
+
+    function renderProfile(key) {
+      var d = COMMUNITY_PROFILES[key];
+      if (!d) { return; }
+      var $ = function (id) { return document.getElementById(id); };
+      $('profileEyebrow').textContent = 'Featured community · ' + d.subreddit;
+      $('profileName').textContent = d.displayName;
+      $('profileStatPosts').textContent = d.posts;
+      $('profileStatShare').textContent = d.shareOfCorpus;
+      $('profileStatSentiment').textContent = d.positiveSentiment;
+      $('profileStatThemePct').textContent = d.dominantThemePct;
+      $('profileStatThemeLabel').innerHTML = d.dominantThemeLabel.replace('&', '&amp;');
+      $('profileTopicSubtitle').textContent = d.topicSubtitle;
+      var max = d.topics[0].pct;
+      var rows = '';
+      for (var i = 0; i < d.topics.length; i++) {
+        var t = d.topics[i];
+        var w = (t.pct / max * 100).toFixed(1);
+        rows += '<li class="bar-chart__row"><span class="bar-chart__label">' + t.label +
+          '</span><span class="bar-chart__value">' + t.pct.toFixed(1) + '%</span>' +
+          '<span class="bar-chart__track"><span class="bar-chart__fill" style="width:' + w + '%"></span></span></li>';
+      }
+      $('profileTopicList').innerHTML = rows;
+    }
+
+    var communityEls = document.querySelectorAll('[data-community]');
+    for (var cmi = 0; cmi < communityEls.length; cmi++) {
+      communityEls[cmi].addEventListener('click', (function (el) {
+        return function () {
+          renderProfile(el.getAttribute('data-community'));
+          var wasOpen = drawer.classList.contains('nav-drawer--open');
+          if (wasOpen) { closeDrawer(); }
+          showView('profile');
+        };
+      })(communityEls[cmi]));
+    }
+
+    renderProfile('senior');
+
+    var initialView = (location.hash || '').replace('#', '');
+    showView(VIEWS.indexOf(initialView) > -1 ? initialView : 'overview', { skipScroll: true, skipFocus: true });
   })();
 </script>
 </body>
